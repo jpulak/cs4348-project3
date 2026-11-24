@@ -33,10 +33,10 @@ int main(int argc, char* argv[]){
     BoundedBuffer<PathRecord> buffer2(config.buffsize);
 
     //buffer 3 connect stage 3 to stage 4
-    BoundedBuffer<PathRecord> buffer3(config.buffsize);
+    BoundedBuffer<LineRecord> buffer3(config.buffsize);
 
     //buffer 4 connect stage 4 to stage 5
-    BoundedBuffer<PathRecord> buffer4(config.buffsize);
+    BoundedBuffer<LineRecord> buffer4(config.buffsize);
 
     //create stage 1 worker thread, create stage 2 worker thread
     //create stage 3 worker thread, create stage 4 worker thread
