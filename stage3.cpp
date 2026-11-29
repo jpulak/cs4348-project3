@@ -13,23 +13,51 @@ void stage3(
 )
 
 {
+    while(true){
+        //repetively retrieve records from buffer 2
+        PathRecord record = buffer2.pop();
 
-    //repetively retrieve records from buffer 2
-    //check if the retrieved record is END
-    //forward END LineRecord when finished
-    //open each eligible file
-    // report file opening errors and continue
-    //start line nubmering at 1 for each file
-    //read each line suign std::getline()
-    //create linerecord contaiing filename, line nubmer and original line text
-    //push linerecord into buffer3
-    //increment line nubmer
-    //detect and report actual file read errors
-    //clsoe fiel or stream close automatically 
+        //check if the retrieved record is END
+        //forward END LineRecord when finished
+        if(record.type == RecordType::END){
+            LineRecord lrec;
+            lrec.type = RecordType::END;
+            buffer3.push(lrec);
+            break;
+        }
 
+        //open each eligible file
+        std::ifstream file(record.filename);
+        // report file opening errors and continue
+        if(!file){
+            std::cerr << "Error opening file: " << record.filename << ": " << std::strerror(errno) << '\n';
+            hadError = true;
+            continue;
+        }
+        //start line nubmering at 1 for each file
+        std::string line;
+        size_t lineNumber = 1;
+        //read each line suign std::getline()
+        //create linerecord contaiing filename, line nubmer and original line text
+        while(std::getline(file, line)){
+            LineRecord rec;
+            rec.type = RecordType::DATA;
+            rec.filename = record.filename;
+            rec.lineNumber = lineNumber;
+            rec.text = line;
+            //push linerecord into buffer3
+            //increment line nubmer
+            buffer3.push(rec);
+            lineNumber++;
+        }
 
-    //temp placeholders
-    (void)buffer2;
-    (void)buffer3;
-    (void)hadError;
+        //detect and report actual file read errors
+        //stream closes file automatically 
+        if(file.bad() || !file.eof()){
+            std::cerr << "Error while reading file: " << record.filename << ": " << std::strerror(errno) << '\n';
+            hadError = true;
+        }
+
+    }
+
 }

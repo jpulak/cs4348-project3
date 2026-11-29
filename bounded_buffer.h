@@ -31,16 +31,42 @@ class BoundedBuffer
     void push(const T& item){
         //aquire buffer mutex, wait till buffer is not full, then isnert item into queue
         //release mutex and then notify wating consumer
-        (void)item; //temp placeholder
+        //aquire the buffer mutex
+        std::unique_lock<std::mutex> lock(mtx);
+        //wait until the buffer isn't full
+        notFull.wait(lock, [this]{
+            return buffer.size() < capacity;
+        });
+
+        //push item into queue since buffer isn't full
+        buffer.push(item);
+
+        //release the lcok
+        lock.unlock();
+        //notify the consumer
+        notEmpty.notify_one();
     }
     //remove and return oldest record
     T pop(){
-        //aquire buffer mutex, wait till buffer isnt empty
-        //retrieve front record, remove front record
-        //release mutix, notify waiting producer
-        //return retrieved record
+        //aquire the buffer mutex
+        std::unique_lock<std::mutex> lock(mtx);
 
-        return T{}; //temp placeholder
+        //wait until the buffer isn't empty
+        notEmpty.wait(lock, [this]{
+            return !buffer.empty();
+        });
+
+        //retrieve the front record and remove it from the queue
+        T item = buffer.front();
+        buffer.pop();
+
+        //release mutex
+        lock.unlock();
+
+        //notify waiting producer
+        notFull.notify_one();
+
+        return item;
     }
 };
 
