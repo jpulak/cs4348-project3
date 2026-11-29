@@ -19,7 +19,7 @@ void stage5(BoundedBuffer<LineRecord>& buffer4)
         matchCount++;//increase the total match count by one
     }
 
-    std::cout<< "***** You found "<<matchCount<<"matches *****"<<'\n';
+    std::cout<< "***** You found "<<matchCount<<" matches *****"<<'\n';
 }
 
 /*
