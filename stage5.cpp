@@ -3,23 +3,27 @@
 #include <iostream>//standard output
 #include <cstddef>//size_t
 
-//stage 5- output
+//stage 5- output /input buffer
 
-void stage5(
-    BoundedBuffer<LineRecord>& buffer4//input buffer
-)
-
+void stage5(BoundedBuffer<LineRecord>& buffer4)
 {
-    size_t matchCount =0;//number of matching lines printed
+    size_t matchCount= 0;//stores the toal nubmer of matching lines
+    //continue the processing of records until END comes
+    while(true){
+        LineRecord record=buffer4.pop();//gets the next matching line from buffer4
+        //check if stage4  finished sending records
+        if(record.type==RecordType::END){
+            break;//stop processing records
+        }
+        std::cout<<record.filename<<"("<<record.lineNumber<<"): "<<record.text<<'\n';//print matching line accordingly
+        matchCount++;//increase the total match count by one
+    }
 
-    //repetedly retrieve the records from buffer 4
-    //check fi the retreid record is END
-    //print each matching record to requirerd format
-    //increment matchCount once per printed line
-    //Stope consuming reocrds afer END arrives
-    //print final summary exactly once
-
-    //temp placehodler
-    (void)buffer4;
-    (void)matchCount;
+    std::cout<< "***** You found "<<matchCount<<" matches *****"<<'\n';
 }
+
+/*
+output format
+./filename(line_number): line text
+***** You found N matches *****
+*/
