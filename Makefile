@@ -1,14 +1,27 @@
 # compile program 
+CXX = g++
+#compile flags and runtime libarary compatiability
+CXXFLAGS = -std=c++17 -pthread -static-libstdc++ -static-libgcc
 
 #default target builds executable
-all: pipegrep
+TARGET: pipegrep
 
-#source fiels and header required by program
-pipegrep: main.cpp args.cpp stage1.cpp stage2.cpp stage3.cpp stage4.cpp stage5.cpp pipeline.h bounded_buffer.h
-	g++ -std=c++17 -pthread main.cpp args.cpp stage1.cpp stage2.cpp stage3.cpp stage4.cpp stage5.cpp -o pipegrep
+#soruce files
+SOURCES= main.cpp args.cpp stage1.cpp stage2.cpp stage3.cpp stage4.cpp stage5.cpp
+
+#header files
+HEADERS =pipeline.h bounded_buffer.h
+
+#default target
+
+all: $(TARGET)
+
+#compile program
+$(TARGET): $(SOURCES) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 
 #remove compiled executale
 clean:
-	rm -f pipegrep
+	rm -f $(TARGET) *.o
 #dont represent actual files
 .PHONY: all clean
