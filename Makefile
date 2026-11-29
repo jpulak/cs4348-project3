@@ -4,7 +4,7 @@ CXX = g++
 CXXFLAGS = -std=c++17 -pthread -static-libstdc++ -static-libgcc
 
 #default target builds executable
-TARGET: pipegrep
+TARGET= pipegrep
 
 #soruce files
 SOURCES= main.cpp args.cpp stage1.cpp stage2.cpp stage3.cpp stage4.cpp stage5.cpp
