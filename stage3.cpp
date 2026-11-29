@@ -8,9 +8,9 @@
 //stage 3- line generation
 
 void stage3(
-    BoundedBuffer<PathRecord>& buffer2, // Input buffer
-    BoundedBuffer<LineRecord>& buffer3, // Output buffer
-    std::atomic<bool>& hadError         // Shared error flag
+    BoundedBuffer<PathRecord>& buffer2,// input buffer
+    BoundedBuffer<LineRecord>& buffer3,//output buffer
+    std::atomic<bool>& hadError// shared error flag
 )
 
 {

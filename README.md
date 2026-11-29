@@ -6,6 +6,9 @@ Team Number: 21
 Student 1: Jana Pulak
 Student 2: Cristina Lu
 
+
+## program description
+
 ## Compilation
 Compile program using 
 ```
@@ -26,5 +29,6 @@ Remove executable using
 ```
 make clean
 ```
+
 
 
