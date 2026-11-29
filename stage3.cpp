@@ -3,7 +3,8 @@
 #include <fstream> //file reading
 #include <iostream> // error output
 #include <string>// provide dynamically sized strings
-
+#include <cerrno>
+#include <cstring>
 //stage 3- line generation
 
 void stage3(

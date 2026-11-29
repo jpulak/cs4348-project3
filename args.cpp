@@ -43,7 +43,7 @@ bool parseArguments(
 
     //validte argv[1] as positive buffer capacity
     if(value <= 0){
-        errorMessage ="Error buffer size must be nonnegative.";
+        errorMessage ="Error buffer size must be positive.";
         return false;
     }
 
